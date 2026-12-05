@@ -3,8 +3,9 @@
 .codex/
 .agents/
 
-# MacOS
+# OS metadata
 .DS_Store
+Thumbs.db
 
 # Built Synergy packages and their temporary files
 *.synergypkg

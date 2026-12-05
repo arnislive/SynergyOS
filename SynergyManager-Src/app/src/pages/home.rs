@@ -538,7 +538,7 @@ impl HomePage {
                             .flex()
                             .items_center()
                             .justify_center()
-                            .child(img("brand/synergy-icon.png").size(px(64.))),
+                            .child(img("brand/synergy-home.png").size(px(72.))),
                     )
                     .child(text),
             )

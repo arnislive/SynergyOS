@@ -1,6 +1,6 @@
 <p align="center">
   <a href="https://synergyos.arnislive.com">
-    <img src="https://synergyos.arnislive.com/assets/synergy-app.png" alt="SynergyOS" width="104" height="104">
+    <img src="https://synergyos.arnislive.com/assets/synergy-app.png?v=1.0.1" alt="SynergyOS" width="104" height="104">
   </a>
 </p>
 
@@ -47,6 +47,7 @@ SynergyOS is open source under GPL-3.0. The complete source for Synergy Manager 
 | [`tools/`](SynergyManager-Src/tools/) | Build, package, release and validation tooling. |
 | [`services/`](SynergyManager-Src/services/) | The report-intake service and MCP server. |
 | [`CREDITS.txt`](SynergyManager-Src/CREDITS.txt) | Full AtlasOS and upstream attribution under GPL-3.0. |
+| [`.gitignore`](SynergyManager-Src/.gitignore) | Ignore rules for local build output, credentials and test artifacts. |
 
 Build and test instructions are in [`SynergyManager-Src/README.md`](SynergyManager-Src/README.md), [`building.md`](SynergyManager-Src/docs/building.md) and [`testing.md`](SynergyManager-Src/docs/testing.md). See [`CONTRIBUTING.md`](CONTRIBUTING.md) to get involved.
 
@@ -129,7 +130,7 @@ Synergy Manager can prepare diagnostics locally and send a report only after you
 
 ## Licence
 
-SynergyOS and Synergy Manager are free software under the [GNU General Public License v3.0](LICENSE). Third-party notices are included in the package and in the application. The app's licence screen starts with the SynergyOS licence and terms and ends with the AtlasOS GPL-3.0 attribution. The repository keeps the full upstream credit in [CREDITS.txt](CREDITS.txt).
+SynergyOS and Synergy Manager are free software under the [GNU General Public License v3.0](LICENSE). SynergyOS is inspired by the AtlasOS project. We give the Atlas team complete credit for their work and thank them for building such a great project. AtlasOS is Copyright (C) the AtlasOS contributors and is licensed under GPL-3.0; AtlasOS-derived work remains under GPL-3.0 with the upstream notices kept. Third-party notices are included in the package and in the application. The repository keeps the full upstream credit in [CREDITS.txt](CREDITS.txt).
 
 SynergyOS does not include Windows and does not change Windows activation. You need your own Windows licence. Synergy Optimizer is a separate paid product with its own terms, privacy policy and refund policy.
 

@@ -13,6 +13,7 @@ pub struct Assets;
 const FILES: &[(&str, &[u8])] = &[
     ("brand/synergy-mark.png", include_bytes!("../assets/brand/synergy-mark.png")),
     ("brand/synergy-icon.png", include_bytes!("../assets/brand/synergy-icon.png")),
+    ("brand/synergy-home.png", include_bytes!("../assets/brand/synergy-home.png")),
     ("brand/synergy.png", include_bytes!("../assets/brand/synergy.png")),
     ("icons/ring.svg", include_bytes!("../assets/icons/ring.svg")),
     ("icons/status-dot.svg", include_bytes!("../assets/icons/status-dot.svg")),
