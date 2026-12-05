@@ -1,13 +1,13 @@
 //! The window's own title bar: 32px tall, transparent over Mica, with the
-//! Synergy mark, the window title, an optional settings button and native-sized
-//! caption buttons (46x32) that hit-test as real caption controls so snap
-//! layouts and double-click work.
+//! window title, an optional settings button and native-sized caption buttons
+//! (46x32) that hit-test as real caption controls so snap layouts and
+//! double-click work.
 
 use std::rc::Rc;
 
 use gpui::{
     App, ClickEvent, IntoElement, ParentElement, RenderOnce, Role, SharedString, Styled, Window,
-    WindowControlArea, div, img, prelude::*, px,
+    WindowControlArea, div, prelude::*, px,
 };
 
 use super::tooltip::{self, TooltipState};
@@ -74,7 +74,6 @@ impl RenderOnce for TitleBar {
                     .gap(px(16.))
                     .pl(px(16.))
                     .window_control_area(WindowControlArea::Drag)
-                    .child(img("brand/synergy-mark.png").size(px(18.)))
                     .child(div().type_caption().text_color(text).child(self.title)),
             )
             .when_some(self.settings.zip(tooltip), |this, ((selected, handler), tooltip)| {
