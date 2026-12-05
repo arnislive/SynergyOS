@@ -7,15 +7,15 @@
 <h1 align="center">SynergyOS</h1>
 
 <p align="center">
-  <strong>A cleaner Windows 11 Pro, in one click.</strong><br>
-  A free Windows 11 Pro playbook for privacy, performance and a quieter desktop.
+  <strong>A cleaner Windows 11, in one click.</strong><br>
+  A free Windows 11 playbook for privacy, performance and a quieter desktop.
 </p>
 
 <p align="center">
   <a href="https://github.com/arnislive/SynergyOS/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/arnislive/SynergyOS?style=for-the-badge&color=7c5cff&label=release"></a>
   <a href="LICENSE"><img alt="GPL-3.0" src="https://img.shields.io/badge/licence-GPL--3.0-7c5cff?style=for-the-badge"></a>
   <a href="SynergyManager-Src"><img alt="Source code" src="https://img.shields.io/badge/source-open%20source-57e3a4?style=for-the-badge"></a>
-  <img alt="Windows 11 Pro x64" src="https://img.shields.io/badge/Windows-11%20Pro%20x64-5ee7ff?style=for-the-badge">
+  <img alt="Windows 11 x64" src="https://img.shields.io/badge/Windows-11%20x64-5ee7ff?style=for-the-badge">
   <a href="https://synergyos.arnislive.com"><img alt="Website" src="https://img.shields.io/badge/website-synergyos.arnislive.com-ff6bd6?style=for-the-badge"></a>
 </p>
 
@@ -55,7 +55,7 @@ The website and its source are maintained privately and are not part of this rep
 
 ## What it is
 
-SynergyOS is a playbook, not a Windows distribution. After Windows 11 Pro is installed, it removes the noise, turns off unnecessary background work and applies a considered set of privacy and performance changes. Your apps, games, updates and recovery keep working.
+SynergyOS is a playbook, not a Windows distribution. After a supported Windows 11 edition is installed, it removes the noise, turns off unnecessary background work and applies a considered set of privacy and performance changes. Your apps, games, updates and recovery keep working.
 
 **Synergy Manager** is the native front door. It builds a Windows 11 ISO or USB with your choices saved, or applies the playbook to the PC you are using. On every launch it checks GitHub for a newer `SynergyManager.exe`, downloads it, replaces the running app and reopens the new build automatically. It also downloads the latest package, checks your PC, watches Windows Security live and handles the final restart.
 
@@ -70,9 +70,9 @@ The manager downloads the latest package from this repository. You can still use
 
 ## Supported Windows
 
-**Windows 11 Pro (including Pro N), x64**, on the builds listed in Synergy Manager.
+**Windows 11 Pro, Enterprise or Education (including N editions), x64**, on the builds listed in Synergy Manager.
 
-Windows 10, Home, Pro Education, Education, Enterprise, Pro for Workstations, LTSC, Server, ARM64 and preview builds are **not supported**. The app, the ISO builder and the package front door refuse them with a clear explanation.
+Windows 10, Home, LTSC/IoT LTSC, Server, ARM64 and preview builds are **not supported**. The app, the ISO builder and the package front door refuse them with a clear explanation.
 
 ## What SynergyOS changes
 
@@ -89,13 +89,50 @@ Every choice is explained before it is applied. Every change is logged, and rest
 
 ## Install
 
-1. Download **SynergyManager.exe** from the [latest release](https://github.com/arnislive/SynergyOS/releases/latest).
-2. Choose **Create an ISO or USB** for a clean install, or **Install on this PC** to apply the playbook to the current Windows.
-3. Review the PC checks and your choices. The recommended answers are preselected.
-4. Turn off the four Windows Security protection switches when asked. Synergy Manager watches them live and moves on only when they are off.
-5. Restart when the install finishes. The completion screen appears after the restart.
+### Before you install
 
-An internet connection is required for Windows and Microsoft Store updates. Keep a backup of important files.
+- **Windows:** Windows 11 Pro, Enterprise or Education (including N editions), x64, on a build listed in Synergy Manager. Windows 10, Home, LTSC/IoT LTSC, Server, ARM64 and preview builds are not supported.
+- **Account:** a local or Microsoft account with administrator rights. Do not use a work or school (Microsoft Entra ID) account or the built-in Administrator account. Keep User Account Control (UAC) on.
+- **Internet:** a working, non-metered connection for Windows and Microsoft Store updates and the playbook download.
+- **Power:** keep laptops plugged in until the installation finishes.
+- **Antivirus:** uninstall third-party antivirus before you start. Microsoft Defender is supported.
+- **Backup:** copy important files to separate storage and check that the backup opens.
+- **USB drive:** 16 GB or larger if you create USB media. Creating the drive erases it.
+
+Save your work and close your apps before you start. Setup may close apps and restart the PC.
+
+### Clean install (recommended)
+
+1. Download **SynergyManager.exe** from the [latest release](https://github.com/arnislive/SynergyOS/releases/latest).
+2. Move it to a local folder you can write to, such as Downloads, and run it. Approve the UAC prompt. Synergy Manager updates itself from GitHub if a newer version is available.
+3. Choose **Create an ISO or USB**.
+4. Choose a Windows 11 ISO. Let Synergy Manager download one from Microsoft, or select an unmodified x64 ISO you already have. Do not use modified, cracked or unofficial media.
+5. Choose the edition, language and architecture, and enter the account name Windows Setup should use.
+6. Choose where to write the media: save an ISO file, or select a 16 GB or larger USB drive. Creating USB media erases that drive.
+7. Choose **Create** and keep the PC on until it finishes.
+8. Boot the PC from the USB drive or mount the ISO in a virtual machine, then install Windows 11 normally. Use the same edition you chose in Synergy Manager.
+9. After Windows Setup and sign-in, Synergy Manager opens and continues at **Get ready**. Keep the USB drive until the installation is complete.
+
+### Install on this PC
+
+Use **Install on this PC** only when Windows 11 is already fresh and working. Your files stay in place. If Synergy Manager warns that Windows has been in use, cancel, back up and use a clean install instead.
+
+### During setup
+
+1. **Get ready.** Synergy Manager checks the PC, downloads the latest playbook and installs Windows and Microsoft Store updates. If Windows needs a restart, save your work and restart when asked; Synergy Manager reopens and carries on. If a check needs attention, read the fix and choose **Check again**.
+2. **Your choices.** Review the security, update, debloat and optional browser choices. The recommended answers are preselected, and every choice that reduces protection explains what it changes.
+3. **Windows Security.** Synergy Manager opens Windows Security. Turn off **Tamper Protection**, **Real-time protection**, **Cloud-delivered protection** and **Automatic sample submission**. Synergy Manager watches them live and moves on when all four are off. If it cannot read one, confirm it by hand. If you keep Microsoft Defender, turn the switches back on after the install.
+4. **Install.** Save your work, close your apps and keep the PC plugged in. Choose **Install** and do not start a second installation. When it finishes, restart when asked.
+
+After the restart, sign in and let Synergy Manager finish. The completion screen appears after the restart. If Synergy Manager does not reopen, run **SynergyManager.exe** again and choose **Continue setup** on Home. Do not start a new install.
+
+### If something goes wrong
+
+- **A check fails:** the check says what to change and often opens the right Windows Settings page. Fix it and choose **Check again**.
+- **An install stops:** open Synergy Manager and read the message on the Install step. Choose **Try again** or **Go to Get ready** if offered. Do not start a second install.
+- **You need help:** export diagnostics or send a report from Synergy Manager, or use the [support page](https://synergyos.arnislive.com/support).
+
+The full illustrated guide is at [synergyos.arnislive.com/docs#install](https://synergyos.arnislive.com/docs#install).
 
 ## Verify a download
 

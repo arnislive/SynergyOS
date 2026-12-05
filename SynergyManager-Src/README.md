@@ -26,13 +26,18 @@
 
 ## Install SynergyOS
 
-1. Download `SynergyManager.exe` from the [latest release](https://github.com/arnislive/SynergyOS/releases/latest).
-2. For a first install, choose **Create a SynergyOS ISO**. Synergy Manager downloads Windows 11 from Microsoft, or uses an original Windows 11 ISO you already have.
-3. Back up your files and reinstall Windows using the media you created. After sign-in, Synergy Manager updates Windows, asks a few questions and installs SynergyOS.
-
-SynergyOS needs a supported edition and release of Windows 11.
+SynergyOS installs on **Windows 11 Pro, Enterprise or Education (including N editions), x64**, on a build listed in Synergy Manager.
+Windows 10, Home, LTSC/IoT LTSC, Server, ARM64 and preview builds are not supported.
 Check the [requirements](https://synergyos.arnislive.com/docs#requirements) and the [supported Windows releases](docs/windows-release-policy.md#supported-releases) before you start.
-Follow the [ISO and USB guide](https://synergyos.arnislive.com/docs#install) for each step. If you already have fresh Windows, follow [Install with Synergy Manager](https://synergyos.arnislive.com/docs#install).
+
+1. Back up important files, save your work and keep the PC plugged in.
+2. Download `SynergyManager.exe` from the [latest release](https://github.com/arnislive/SynergyOS/releases/latest) and run it from a local folder. Approve the UAC prompt.
+3. For a clean install, choose **Create an ISO or USB**. Let Synergy Manager download Windows 11 from Microsoft, or use an unmodified Windows 11 ISO you already have. Choose the edition, account name and ISO or USB destination, then create the media.
+4. Boot the PC from the USB drive or mount the ISO, install Windows 11 and sign in with an administrator account. Synergy Manager opens after sign-in and continues at **Get ready**.
+5. If Windows is already fresh and working, choose **Install on this PC** instead. If Synergy Manager warns that Windows has been in use, cancel, back up and use a clean install.
+6. Follow **Get ready**, **Your choices**, **Windows Security** and **Install**. Turn off the four protection switches when asked, then restart when the install finishes.
+
+The [illustrated installation guide](https://synergyos.arnislive.com/docs#install) covers every screen and what to do if a step stops.
 
 ## What SynergyOS changes
 
@@ -62,7 +67,7 @@ You can inspect Synergy before you install it and check its changes afterwards.
 - The [toggle catalog](docs/catalog/toggles.md) and [install tweak catalog](docs/catalog/tweaks.md) list every SynergyDesktop toggle and install tweak.
 - [Synergy Manager's source code](app/) is in this repository.
 - Synergy Optimizer isn't bundled in the package.
-  If you choose to install it, SynergyOS downloads the latest official setup from <https://optimizer.arnislive.com> at install time.
+  If you choose it, SynergyOS adds a desktop shortcut to <https://optimizer.arnislive.com> with the Synergy icon. No setup binary is downloaded or run.
 
 ## Get help
 
