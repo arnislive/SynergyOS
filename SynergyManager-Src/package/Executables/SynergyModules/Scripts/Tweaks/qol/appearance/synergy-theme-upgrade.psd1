@@ -1,10 +1,16 @@
 @{
     Name        = 'Refresh Theme On Upgrade'
-    Description  = 'Keeps the Synergy theme as the default for new accounts when Synergy updates. The ThemeFile policy applies it at the next sign-in, without needing the user''s session during the install.'
+    Description  = 'Keeps dark mode and the Synergy theme as the default for new accounts when Synergy updates. These default-user values apply at the next sign-in, without needing the user''s session during the install.'
     OnUpgrade   = 'Only'
     Registry    = @(
-        # Set the Synergy theme as the default for new accounts (default-user hive, loaded
-        # during install).
+        # Set dark mode and the Synergy wallpaper as the defaults for new accounts
+        # (default-user hive, loaded during install).
+        @{ Path = 'HKU\Synergy_DefaultUser\SOFTWARE\Microsoft\Windows\CurrentVersion\Themes\Personalize'; Name = 'AppsUseLightTheme'; Type = 'DWord'; Data = 0 }
+        @{ Path = 'HKU\Synergy_DefaultUser\SOFTWARE\Microsoft\Windows\CurrentVersion\Themes\Personalize'; Name = 'SystemUsesLightTheme'; Type = 'DWord'; Data = 0 }
+        @{ Path = 'HKU\Synergy_DefaultUser\Control Panel\Desktop'; Name = 'WallPaper'; Type = 'ExpandString'; Data = '%windir%\SynergyModules\Wallpapers\synergy-wallpaper.jpg' }
+        @{ Path = 'HKU\Synergy_DefaultUser\Control Panel\Desktop'; Name = 'WallpaperStyle'; Type = 'String'; Data = '10' }
+        @{ Path = 'HKU\Synergy_DefaultUser\Control Panel\Desktop'; Name = 'TileWallpaper'; Type = 'String'; Data = '0' }
+        @{ Path = 'HKU\Synergy_DefaultUser\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Wallpapers'; Name = 'BackgroundType'; Type = 'DWord'; Data = 0 }
         @{ Path = 'HKU\Synergy_DefaultUser\Software\Policies\Microsoft\Windows\Personalization'; Name = 'ThemeFile'; Type = 'ExpandString'; Data = '%windir%\Resources\Themes\synergy-v0.6.x-dark.theme' }
     )
 }

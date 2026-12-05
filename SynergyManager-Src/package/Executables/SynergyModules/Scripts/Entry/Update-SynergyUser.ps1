@@ -43,7 +43,7 @@ $actualSid = [Security.Principal.WindowsIdentity]::GetCurrent().User.Value
 $eligible = Get-ItemProperty -LiteralPath 'HKLM:\SOFTWARE\SynergyOS\UpgradeUsers' -Name $actualSid -ErrorAction SilentlyContinue
 if (-not $ExpectedUserSid -and $null -eq $eligible) { return }
 if ($ExpectedUserSid -and $actualSid -cne $ExpectedUserSid) { throw 'Upgrade user token does not match the installing user.' }
-foreach ($module in 'Synergy.Core', 'Synergy.Registry', 'Synergy.Tweaks', 'Synergy.Toggles') {
+foreach ($module in 'Synergy.Core', 'Synergy.Registry', 'Synergy.Tweaks', 'Synergy.Toggles', 'Synergy.Themes') {
     Import-Module (Join-Path $scriptsRoot "Modules\$module\$module.psd1") -ErrorAction Stop
 }
 if ((Test-SynergySystem) -or (Test-SynergyAdmin)) { throw 'User upgrade requires the affected non-elevated user.' }
@@ -67,6 +67,12 @@ $null = New-Item -Path $logRoot -ItemType Directory -Force
 Start-Transcript -Path (Join-Path $logRoot ('{0:yyyyMMdd-HHmmss}-upgrade-user-{1}.log' -f (Get-Date), $PID)) | Out-Null
 try {
     $null = Initialize-SynergyRegistryIdentityContext -CurrentToken -ExpectedUserSid $actualSid
+
+    # An upgrade keeps the user's desktop layout, but dark mode and the Synergy
+    # wallpaper are part of the Synergy identity and must follow the new build.
+    try { Set-SynergyPersonalization }
+    catch { Write-Warning "Failed to enforce Synergy dark mode and the default wallpaper: $($_.Exception.Message)" }
+
     # Each Tweaks/<category> install step already applied the installing user's HKCU
     # entries, protected policy roots included. This pass is for other accounts
     # migrating at their next logon, under their own token, for every category in the

@@ -43,11 +43,11 @@ if (-not [IO.File]::Exists($trustBootstrap)) {
 }
 . $trustBootstrap
 
-$title = 'Install Synergy Optimizer'
+$title = 'Add Synergy Optimizer'
 $coreManifest = [IO.Path]::Combine($scriptsRoot, 'Modules', 'Synergy.Core', 'Synergy.Core.psd1')
 Import-Module -Name $coreManifest -ErrorAction Stop
 $packageHelper = [IO.Path]::Combine($scriptsRoot, 'Operations', 'SynergyApp-Package.ps1')
-$explanation = 'Downloads the latest Synergy Optimizer Setup from optimizer.arnislive.com and installs it.'
+$explanation = 'Creates the Synergy Optimizer desktop shortcut and installs the Synergy icon.'
 if ([IO.File]::Exists($packageHelper)) {
     . $packageHelper
 }
@@ -69,7 +69,7 @@ try {
     exit 0
 }
 catch {
-    Write-SynergyLog -Level Error -Message "Installing Synergy Optimizer failed: $($_.Exception.Message)" -ErrorRecord $_ -NoConsole:(-not $Silent)
+    Write-SynergyLog -Level Error -Message "Adding the Synergy Optimizer shortcut failed: $($_.Exception.Message)" -ErrorRecord $_ -NoConsole:(-not $Silent)
     if (-not $Silent) {
         Write-SynergyNotApplied -Title $title -Reason $_.Exception.Message -DetailsPath (Get-SynergyInstallLogPath)
         Wait-SynergyExit

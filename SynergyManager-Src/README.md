@@ -89,7 +89,7 @@ You need your own copy of Windows and a Windows licence.
 
 ## Brand kit
 
-Use the [Synergy brand kit](https://synergyos.arnislive.com/docs#wallpaper) to create your own wallpapers and artwork.
+Use the [Synergy brand kit](https://synergyos.arnislive.com/docs) to create your own artwork.
 Share what you make in [Community Artwork](https://github.com/arnislive/SynergyOS/discussions/categories/community-artwork) on GitHub Discussions.
 
 ## Contributors

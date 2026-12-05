@@ -8,6 +8,7 @@
     FunctionsToExport = @(
         'Set-SynergyTheme'
         'Set-SynergyThemeMru'
+        'Set-SynergyPersonalization'
         'Set-SynergyLockscreenImage'
     )
     CmdletsToExport   = @()

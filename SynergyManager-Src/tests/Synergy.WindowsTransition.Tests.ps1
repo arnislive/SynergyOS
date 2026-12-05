@@ -3026,7 +3026,7 @@ Describe 'The Rebase install plan' {
             $upgrade = [pscustomobject]@{ IsUpgrade = $true; IsRebase = $false; IsArm64 = $true; WindowsBuild = 26300; IsInstallStateBacked = $true; Options = @() }
             Test-SynergyTweakApplicable -Tweak $tweak -Context $upgrade | Should -BeFalse -Because "$slug stays fresh-only on a plain upgrade"
         }
-        @($rebase | Sort-Object) | Should -Be @('misc/delete-windows-specific-files', 'scripts/backup-services', 'scripts/disable-pnp', 'scripts/set-profile-pictures')
+        @($rebase | Sort-Object) | Should -Be @('misc/delete-windows-specific-files', 'scripts/backup-services', 'scripts/disable-pnp')
         @($fresh | Where-Object { $rebase -notcontains $_ } | Sort-Object) | Should -Be @(
             'qol/appearance/synergy-theme', 'qol/config-start-menu', 'qol/explorer/debloat-send-to',
             'qol/set-hidden-settings-pages', 'qol/taskbar/config-pins', 'scripts/set-file-associations')

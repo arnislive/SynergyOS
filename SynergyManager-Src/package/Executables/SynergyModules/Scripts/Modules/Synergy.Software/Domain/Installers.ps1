@@ -682,8 +682,8 @@ function Test-SynergyNanaZipProvisioned {
 function Install-SynergyApp {
     param([Parameter(Mandatory = $true)][string]$TempDir)
 
-    # Every installer function takes TempDir; the Synergy app installer uses the
-    # protected Program Files copy and ignores it.
+    # Every installer function takes TempDir; the Synergy Optimizer shortcut helper
+    # uses the protected packaged icon and ignores it.
     [void]$TempDir
     $synergySoftwareRoot = [IO.Directory]::GetParent($PSScriptRoot)
     $modulesRoot = $synergySoftwareRoot.Parent

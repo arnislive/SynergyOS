@@ -2,7 +2,7 @@
 name = "SynergyManager"
 # Equal to "version" in package/synergy.json; tools/build/Set-SynergyVersion.ps1 bumps both.
 # Tester builds and the tag release fail when they differ.
-version = "1.0.0"
+version = "1.0.1"
 edition = "2024"
 description = "Synergy Manager: the graphical front door for installing and updating SynergyOS."
 license = "GPL-3.0-only"

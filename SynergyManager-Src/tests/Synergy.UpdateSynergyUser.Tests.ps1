@@ -66,6 +66,9 @@ function Invoke-SynergyTweakCategory {
             'Synergy.Toggles'  = @'
 function Invoke-SynergyToggleUserReapply { Add-Content -LiteralPath $env:SYNERGY_TEST_CALL_LOG -Value 'ToggleReapply' }
 '@
+            'Synergy.Themes'   = @'
+function Set-SynergyPersonalization { Add-Content -LiteralPath $env:SYNERGY_TEST_CALL_LOG -Value 'Personalization' }
+'@
         }
         foreach ($module in $stubs.Keys) {
             $moduleRoot = Join-Path $scripts "Modules\$module"
@@ -130,6 +133,7 @@ Describe 'User upgrade entry' {
 
         $result.ExitCode | Should -Be 0 -Because $result.Output
         $result.Calls | Should -Contain "Identity:$script:CurrentSid"
+        $result.Calls | Should -Contain 'Personalization'
         $result.Calls | Should -Contain 'ToggleReapply'
         @($result.Calls -like 'Manifest:*') | Should -HaveCount 0
         @($result.Calls -like 'Category:*') | Should -HaveCount 0
@@ -149,6 +153,7 @@ Describe 'User upgrade entry' {
         $result.ExitCode | Should -Be 0 -Because $result.Output
         $result.Calls | Should -Contain "Manifest:$(Join-Path $fixture.Modules 'Scripts\Tweaks\tweaks.manifest.psd1')"
         @($result.Calls -like 'Category:*') | Should -Be @('Category:privacy:CurrentUser', 'Category:qol:CurrentUser')
+        $result.Calls | Should -Contain 'Personalization'
         $result.Calls | Should -Contain 'ToggleReapply'
         (Get-ItemProperty -LiteralPath $fixture.MarkerPath).UpgradeVersion | Should -BeExactly '0.6.0'
     }

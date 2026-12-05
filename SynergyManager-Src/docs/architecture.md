@@ -208,7 +208,7 @@ It exits with 0 on success, 1 on an install failure and 2 on the wrong privilege
 | Defaults | Sets up the toggle store on a fresh install, or replays recorded toggles, leaving out those Choices set |
 | Tweaks | One tweak category, or one standalone tweak, in machine, current-user and default-user scopes |
 
-- Software downloads the latest Synergy Optimizer setup from <https://optimizer.arnislive.com> and runs it silently.
+- Software adds the Synergy Optimizer desktop shortcut and copies the packaged Synergy icon. No setup binary is downloaded or run.
   No Synergy executable is bundled in the package or in tester builds.
 - Software tries a download again after 5 and then 15 seconds when the connection fails or the server answers 408, 429 or 5xx, and logs every cause under the failure.
   Each Visual C++ runtime is attempted, and the step fails at the end naming any that didn't install.

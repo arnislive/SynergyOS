@@ -1,5 +1,5 @@
 {
-  "cargoLockSha256": "4E5A3A69FE2521CC94D998742C34DE19E082A6F5B5F395568D8A1392D58DA4FE",
+  "cargoLockSha256": "30380F03889ECCDCAF91DE587A1A7757308A02AB4AD534BA52BB5F8BCAE3CF32",
   "hashEncoding": "UTF-8 with LF line endings; supplemental hashes retain downloaded bytes",
   "target": "x86_64-pc-windows-msvc",
   "scope": "conservative locked target resolution, including build and development packages",

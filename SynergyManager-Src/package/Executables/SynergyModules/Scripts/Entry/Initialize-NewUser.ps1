@@ -427,25 +427,10 @@ if ($setupMarker -lt 1) {
         Set-SynergyThemeMru | Out-Null
 
         try {
-            $wallpaper = Join-Path $synergyModules 'Wallpapers\synergy-v0.6.x-dark.png'
-            if (Test-Path -LiteralPath $wallpaper -PathType Leaf) {
-                Set-ItemProperty -Path 'HKCU:\Control Panel\Desktop' -Name WallPaper -Value $wallpaper -Type String -Force
-                Set-ItemProperty -Path 'HKCU:\Control Panel\Desktop' -Name WallpaperStyle -Value '10' -Type String -Force
-                Set-ItemProperty -Path 'HKCU:\Control Panel\Desktop' -Name TileWallpaper -Value '0' -Type String -Force
-
-                $wallpapersKey = 'HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Wallpapers'
-                if (-not (Test-Path -LiteralPath $wallpapersKey)) {
-                    $null = New-Item -Path $wallpapersKey -Force
-                }
-                Set-ItemProperty -Path $wallpapersKey -Name BackgroundType -Value 0 -Type DWord -Force
-
-                Initialize-SynergyNativeType
-                [Synergy.Native.Wallpaper]::SystemParametersInfo(
-                    0x14, 0, $wallpaper, 0x03) | Out-Null
-            }
+            Set-SynergyPersonalization
         }
         catch {
-            Write-Warning "Failed to set the Synergy wallpaper: $($_.Exception.Message)"
+            Write-Warning "Failed to enforce Synergy dark mode and the default wallpaper: $($_.Exception.Message)"
         }
 
         try {

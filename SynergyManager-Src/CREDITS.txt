@@ -1,4 +1,4 @@
-SynergyOS 1.0.0 — Credits and upstream attribution
+SynergyOS 1.0.1 — Credits and upstream attribution
 
 SynergyOS is an independent project developed by Aryan Chaudhary (ARN IS LIVE).
 Website: https://synergyos.arnislive.com

@@ -1,115 +1,104 @@
 BeforeAll {
     . (Join-Path $PSScriptRoot 'SynergyTestHost.ps1')
     $script:RepoRoot = Split-Path -Parent $PSScriptRoot
-    $script:AppPath = Join-Path $script:RepoRoot 'package\Executables\Synergy\Synergy.exe'
     $script:HelperPath = Join-Path $script:RepoRoot `
         'package\Executables\SynergyModules\Scripts\Operations\SynergyApp-Package.ps1'
     $script:LauncherPath = Join-Path $script:RepoRoot `
         'package\Executables\SynergyModules\Scripts\Entry\Install-SynergyApp.ps1'
+    $script:IconPath = Join-Path $script:RepoRoot 'package\Executables\SynergyModules\synergy.ico'
     . $script:HelperPath
+
+    function Get-IconFrameSize {
+        param([Parameter(Mandatory = $true)][string]$Path)
+
+        $bytes = [IO.File]::ReadAllBytes($Path)
+        $count = [BitConverter]::ToUInt16($bytes, 4)
+        for ($index = 0; $index -lt $count; $index++) {
+            $offset = 6 + (16 * $index)
+            $width = [int]$bytes[$offset]
+            $height = [int]$bytes[$offset + 1]
+            if ($width -eq 0) { $width = 256 }
+            if ($height -eq 0) { $height = 256 }
+            [pscustomobject]@{ Width = $width; Height = $height }
+        }
+    }
 }
 
-Describe 'Synergy Optimizer downloader' {
-    It 'ships no Synergy.exe in the package Executables folder' {
-        Test-Path -LiteralPath $script:AppPath -PathType Leaf | Should -BeFalse
+Describe 'Synergy Optimizer desktop shortcut' {
+    It 'does not download or run a setup binary' {
+        $text = Get-Content -LiteralPath $script:HelperPath -Raw
+        $text | Should -Not -Match 'Invoke-WebRequest'
+        $text | Should -Not -Match 'SecurityProtocol'
+        $text | Should -Not -Match 'Tls12'
+        $text | Should -Not -Match ([regex]::Escape("'/VERYSILENT'"))
+        $text | Should -Not -Match ([regex]::Escape("'Synergy Setup.exe'"))
+        $text | Should -Not -Match 'Get-SynergyOptimizerInstallerArguments'
     }
 
-    It 'tries the optimizer.arnislive.com direct paths first with TLS 1.2' {
-        $text = Get-Content -LiteralPath $script:HelperPath -Raw
-        $text | Should -Match ([regex]::Escape('https://optimizer.arnislive.com/Synergy%20Setup.exe'))
-        $text | Should -Match ([regex]::Escape('https://optimizer.arnislive.com/SynergySetup.exe'))
-        $text | Should -Match ([regex]::Escape('SecurityProtocol'))
-        $text | Should -Match ([regex]::Escape('Tls12'))
+    It 'ships no Synergy.exe or SynergySetup.exe in the package' {
+        Test-Path -LiteralPath (Join-Path $script:RepoRoot 'package\Executables\Synergy\Synergy.exe') -PathType Leaf |
+            Should -BeFalse
+        @(Get-ChildItem -LiteralPath (Join-Path $script:RepoRoot 'package') -Recurse -File -Filter '*.exe' |
+                Where-Object BaseName -Match '^Synergy(?:\s*Setup)?$') | Should -HaveCount 0
     }
 
-    It 'parses the site for another .exe when the direct paths miss' {
-        $text = Get-Content -LiteralPath $script:HelperPath -Raw
-        $text | Should -Match 'Invoke-WebRequest'
-        $text | Should -Match ([regex]::Escape('$script:SynergyOptimizerPage'))
-        $text | Should -Match 'href'
-        $text | Should -Match ([regex]::Escape('[Uri]::new'))
-        $text | Should -Match '\.exe'
+    It 'writes the public-desktop Internet shortcut with the packaged icon' {
+        $desktop = Join-Path $TestDrive 'desktop'
+        $null = New-Item -Path $desktop -ItemType Directory -Force
+        $legacy = Join-Path $desktop 'Install Synergy.url'
+        [IO.File]::WriteAllText($legacy, 'legacy')
+        $icon = Join-Path $TestDrive 'synergy.ico'
+        Copy-Item -LiteralPath $script:IconPath -Destination $icon
+
+        $shortcut = New-SynergyOptimizerShortcut -DesktopPath $desktop -IconPath $icon
+
+        $shortcut | Should -BeExactly (Join-Path $desktop 'Synergy Optimizer.url')
+        Test-Path -LiteralPath $shortcut -PathType Leaf | Should -BeTrue
+        Test-Path -LiteralPath $legacy -PathType Leaf | Should -BeFalse
+        $content = Get-Content -LiteralPath $shortcut
+        $content | Should -Contain '[InternetShortcut]'
+        $content | Should -Contain 'URL=https://optimizer.arnislive.com'
+        $content | Should -Contain "IconFile=$icon"
+        $content | Should -Contain 'IconIndex=0'
     }
 
-    It 'downloads to the fixed temporary path and removes the setup afterwards' {
+    It 'copies the icon under the Windows directory and refreshes the icon cache' {
         $text = Get-Content -LiteralPath $script:HelperPath -Raw
-        $text | Should -Match ([regex]::Escape("'Synergy Setup.exe'"))
-        $text | Should -Match 'Remove-Item'
-        $text | Should -Match 'finally'
-    }
-
-    It 'detects Inno Setup and NSIS silent switches, defaulting to /S' {
-        $text = Get-Content -LiteralPath $script:HelperPath -Raw
-        $text | Should -Match ([regex]::Escape("'/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART', '/SP-'"))
-        $text | Should -Match 'Nullsoft Install System'
-        $text | Should -Match ([regex]::Escape("return @('/S')"))
-    }
-
-    It 'creates a desktop Internet shortcut when the download cannot run' {
-        $text = Get-Content -LiteralPath $script:HelperPath -Raw
-        $text | Should -Match ([regex]::Escape("'Install Synergy.url'"))
-        $text | Should -Match ([regex]::Escape('URL=https://optimizer.arnislive.com/'))
+        $text | Should -Match 'SynergyOS'
+        $text | Should -Match 'synergy\.ico'
+        $text | Should -Match 'ie4uinit\.exe'
+        $text | Should -Match "'-show'"
         $text | Should -Match 'CommonDesktopDirectory'
-        $text | Should -Match 'Could not be downloaded'
+        $text | Should -Match 'Synergy Optimizer\.url'
     }
 
-    It 'has no GitHub fallback for a Synergy executable' {
-        $text = Get-Content -LiteralPath $script:HelperPath -Raw
-        $text | Should -Not -Match 'github\.com/arnislive/SynergyOS/releases'
-        $text | Should -Not -Match 'Synergy\.exe'
-    }
-
-    It 'is launched by the standalone installer without the old Toolbox' {
+    It 'is launched by the standalone installer' {
         Test-Path -LiteralPath $script:LauncherPath -PathType Leaf | Should -BeTrue
         $text = Get-Content -LiteralPath $script:LauncherPath -Raw
         $text | Should -Match 'SynergyApp-Package\.ps1'
         $text | Should -Not -Match 'Toolbox'
-        $text | Should -Match 'Install Synergy Optimizer'
+        $text | Should -Match 'Add Synergy Optimizer'
+        $text | Should -Not -Match 'Downloads the latest'
     }
 }
 
-Describe 'Get-SynergyOptimizerInstallerArguments' {
-    It 'uses Inno Setup switches when the binary names Inno Setup' {
-        $path = Join-Path $TestDrive 'inno.exe'
-        [IO.File]::WriteAllText($path, ('MZ' + ('Inno Setup' * 700)), [Text.Encoding]::ASCII)
-        Get-SynergyOptimizerInstallerArguments -Path $path |
-            Should -Be @('/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART', '/SP-')
-    }
-
-    It 'uses /S when the binary names Nullsoft Install System' {
-        $path = Join-Path $TestDrive 'nsis.exe'
-        $bytes = [byte[]](0x4D, 0x5A) + [Text.Encoding]::Unicode.GetBytes('Nullsoft Install System' * 400)
-        [IO.File]::WriteAllBytes($path, $bytes)
-        Get-SynergyOptimizerInstallerArguments -Path $path | Should -Be @('/S')
-    }
-
-    It 'uses /S for an unrecognised installer' {
-        $path = Join-Path $TestDrive 'unknown.exe'
-        [IO.File]::WriteAllBytes($path, [byte[]](0x4D, 0x5A) + [byte[]]::new(8192))
-        Get-SynergyOptimizerInstallerArguments -Path $path | Should -Be @('/S')
-    }
-}
-
-Describe 'Get-SynergyOptimizerDownloadUrls' {
-    It 'keeps the direct paths and adds the best same-site .exe links from the page' {
-        Mock Invoke-WebRequest {
-            [pscustomobject]@{
-                Links   = @(
-                    [pscustomobject]@{ href = '/downloads/SynergySetup.exe' }
-                    [pscustomobject]@{ href = 'https://example.invalid/not-ours.exe' }
-                    [pscustomobject]@{ href = '/downloads/unins000.exe' }
-                )
-                Content = '<a href="downloads/Synergy-Setup-1.2.exe">Download</a>'
-            }
+Describe 'Synergy Optimizer icon' {
+    It 'is a multi-resolution Windows icon with every required frame' {
+        Test-Path -LiteralPath $script:IconPath -PathType Leaf | Should -BeTrue
+        $sizes = @(Get-IconFrameSize -Path $script:IconPath)
+        foreach ($required in 16, 24, 32, 48, 64, 256) {
+            @($sizes | Where-Object { $_.Width -eq $required -and $_.Height -eq $required }) |
+                Should -HaveCount 1
         }
+    }
+}
 
-        $urls = @(Get-SynergyOptimizerDownloadUrls)
-
-        $urls[0] | Should -BeExactly 'https://optimizer.arnislive.com/Synergy%20Setup.exe'
-        $urls[1] | Should -BeExactly 'https://optimizer.arnislive.com/SynergySetup.exe'
-        $urls | Should -Contain 'https://optimizer.arnislive.com/downloads/SynergySetup.exe'
-        $urls | Should -Contain 'https://optimizer.arnislive.com/downloads/Synergy-Setup-1.2.exe'
-        $urls | Should -Not -Contain 'https://example.invalid/not-ours.exe'
-        $urls | Should -Not -Contain 'https://optimizer.arnislive.com/downloads/unins000.exe'
+Describe 'Build-SynergyPackage.ps1' {
+    It 'rejects a stray Synergy Setup binary before packing' {
+        $buildScript = Join-Path (Split-Path -Parent $script:RepoRoot) 'Build-SynergyPackage.ps1'
+        Test-Path -LiteralPath $buildScript -PathType Leaf | Should -BeTrue
+        $text = Get-Content -LiteralPath $buildScript -Raw
+        $text | Should -Match "Filter '\*\.exe'"
+        $text | Should -Match 'must not bundle a Synergy Optimizer setup binary'
     }
 }

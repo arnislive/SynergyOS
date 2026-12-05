@@ -1989,7 +1989,8 @@ namespace Synergy.Native
     }
 
     // ----- Desktop wallpaper -----
-    // PowerShell consumer: Entry\Initialize-NewUser.ps1
+    // PowerShell consumers: Entry\Initialize-NewUser.ps1 and
+    // Entry\Update-SynergyUser.ps1 through Synergy.Themes\Domain\Personalization.ps1
     public static class Wallpaper
     {
         [System.Runtime.InteropServices.DllImport("user32.dll", CharSet = System.Runtime.InteropServices.CharSet.Auto, SetLastError = true)]

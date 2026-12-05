@@ -21,7 +21,7 @@ if (-not $context.IsUpgrade) {
     }
 }
 
-# Synergy Optimizer, downloaded from optimizer.arnislive.com at install time.
+# Synergy Optimizer desktop shortcut and icon, installed from the package.
 if (Test-SynergyOption -Name 'install-synergy') {
     $requestedComponents.Add('SynergyApp')
 }
@@ -77,7 +77,7 @@ foreach ($component in $requestedComponents) {
     catch {
         if ($component -ceq 'SynergyApp') {
             Write-SynergyLog -Level Warning -Message `
-                "Synergy Optimizer could not be installed; Synergy setup will continue. You can install it later from https://optimizer.arnislive.com. Details: $($_.Exception.Message)"
+                "The Synergy Optimizer shortcut could not be created; Synergy setup will continue. You can open https://optimizer.arnislive.com manually. Details: $($_.Exception.Message)"
             continue
         }
         if ($component -ceq 'DirectX') {

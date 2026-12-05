@@ -1,9 +1,9 @@
 [Theme]
-DisplayName=Synergy v0.6 Maia Dark
+DisplayName=Synergy Dark
 ThemeId={9817F41A-A06B-4234-AF62-8CB0AC31DB19}
 
 [Control Panel\Desktop]
-Wallpaper=%windir%\SynergyModules\Wallpapers\synergy-v0.6.x-dark.png
+Wallpaper=%windir%\SynergyModules\Wallpapers\synergy-wallpaper.jpg
 Pattern=
 MultimonBackgrounds=0
 PicturePosition=4

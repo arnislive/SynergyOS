@@ -14,6 +14,7 @@ $domainRoot = Join-Path -Path $PSScriptRoot -ChildPath 'Domain'
 foreach ($domainModule in @(
     'ThemeApplication.ps1'
     'ThemeRegistry.ps1'
+    'Personalization.ps1'
     'Lockscreen.ps1'
 )) {
     $domainPath = Join-Path -Path $domainRoot -ChildPath $domainModule
@@ -24,4 +25,4 @@ foreach ($domainModule in @(
     . $domainPath
 }
 
-Export-ModuleMember -Function Set-SynergyTheme, Set-SynergyThemeMru, Set-SynergyLockscreenImage
+Export-ModuleMember -Function Set-SynergyTheme, Set-SynergyThemeMru, Set-SynergyPersonalization, Set-SynergyLockscreenImage

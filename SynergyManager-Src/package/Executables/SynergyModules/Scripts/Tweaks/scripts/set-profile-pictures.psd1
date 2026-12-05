@@ -1,7 +1,6 @@
 @{
     Name        = 'Set Profile Pictures'
-    Description  = 'Sets the default Synergy profile pictures.'
-    OnUpgrade   = 'Skip'
-    OnRebase    = 'Run'
+    Description  = 'Installs the Synergy account pictures and clears the cached default tile, on fresh installs and upgrades.'
+    OnUpgrade   = 'Both'
     Script       = 'set-profile-pictures.ps1'
 }

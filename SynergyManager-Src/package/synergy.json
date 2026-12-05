@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "1.0.0",
+  "version": "1.0.1",
   "minimumManagerVersion": "1.0.0",
   "supportedBuilds": [
     {
@@ -16,7 +16,8 @@
     "0.4.1",
     "0.5.0",
     "0.6.0",
-    "0.6.1"
+    "0.6.1",
+    "1.0.0"
   ],
   "requirements": [
     "windows-security-off",
@@ -144,10 +145,10 @@
       "options": [
         {
           "id": "install-synergy",
-          "label": "Install Synergy Optimizer"
+          "label": "Add Synergy Optimizer shortcut"
         }
       ],
-      "description": "Downloads and installs the latest Synergy Optimizer from optimizer.arnislive.com, with a desktop shortcut."
+      "description": "Adds the Synergy Optimizer shortcut to the public desktop with the Synergy icon."
     },
     {
       "id": "browser",

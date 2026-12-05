@@ -32,8 +32,7 @@
 </p>
 
 <p align="center">
-  <img src="https://synergyos.arnislive.com/assets/synergy-dark.jpg" alt="SynergyOS dark wallpaper" width="48%">
-  <img src="https://synergyos.arnislive.com/assets/synergy-light.jpg" alt="SynergyOS light wallpaper" width="48%">
+  <img src="https://synergyos.arnislive.com/assets/synergy-dark.jpg" alt="SynergyOS wallpaper" width="100%">
 </p>
 
 ## Source code
@@ -64,7 +63,7 @@ SynergyOS is a playbook, not a Windows distribution. After Windows 11 Pro is ins
 | File | What it is |
 | --- | --- |
 | [**SynergyManager.exe**](https://github.com/arnislive/SynergyOS/releases/latest) | Portable Windows x64 manager. No installer, no drivers, no background service. |
-| [**SynergyOS-1.0.0.synergypkg**](https://github.com/arnislive/SynergyOS/releases/latest) | The encrypted playbook package used by Synergy Manager. |
+| [**SynergyOS-1.0.1.synergypkg**](https://github.com/arnislive/SynergyOS/releases/latest) | The encrypted 1.0.1 playbook package used by Synergy Manager. |
 
 The manager downloads the latest package from this repository. You can still use **Open package file** to import a saved `.synergypkg` offline. If GitHub is unavailable, it falls back to the SynergyOS website's release proxy and the published `release.json`.
 
@@ -82,8 +81,8 @@ Windows 10, Home, Pro Education, Education, Enterprise, Pro for Workstations, LT
 | **Performance** | Reduces background services and startup entries, and tunes power behaviour for responsiveness. |
 | **Debloat** | Removes optional consumer apps, OneDrive, Teams and selected inbox apps. Protected components stay. |
 | **Security** | Makes Defender, processor mitigations, VBS and Windows Update explicit choices. The safe answer is the default. |
-| **Usability** | Cleans shell defaults, keeps Explorer and Settings working, and offers a dark or light SynergyOS wallpaper. |
-| **Synergy Optimizer** | Optional separate paid app. Setup can download the official `SynergySetup.exe` from optimizer.arnislive.com, install the latest version and create a desktop shortcut, or skip it. |
+| **Usability** | Cleans shell defaults, keeps Explorer and Settings working, and applies the Synergy wallpaper as the desktop default. |
+| **Synergy Optimizer** | Optional separate paid app. Setup adds a desktop shortcut to optimizer.arnislive.com with the Synergy icon, or skips it. No setup binary is downloaded or run by SynergyOS. |
 
 Every choice is explained before it is applied. Every change is logged, and restore controls live in the SynergyOS folder on the installed PC.
 
@@ -100,10 +99,10 @@ An internet connection is required for Windows and Microsoft Store updates. Keep
 ## Verify a download
 
 ```powershell
-Get-FileHash .\SynergyOS-1.0.0.synergypkg -Algorithm SHA256
+Get-FileHash .\SynergyOS-1.0.1.synergypkg -Algorithm SHA256
 ```
 
-SHA-256: `2A5D678D9722D231B8FECD8164C15AFBCEB8E474D972D1D620C341AE8F4EDD46`
+SHA-256: `12ABD57F1858203E88147B466E71B99EAB4EDCEF52BA4FB0AB4B4512D8A70CE9`
 
 Release assets are attached to the GitHub release and nothing is downloaded silently.
 

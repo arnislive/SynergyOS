@@ -187,7 +187,7 @@ Describe 'Software phase outcome aggregation' {
         foreach ($entry in $script:softwareLogs) {
             $entry.Level | Should -Be 'Warning'
             $entry.Message | Should -Match 'Synergy setup will continue'
-            $entry.Message | Should -Match 'You can install it later from https://'
+            $entry.Message | Should -Match 'You can open https://optimizer\.arnislive\.com'
         }
     }
 

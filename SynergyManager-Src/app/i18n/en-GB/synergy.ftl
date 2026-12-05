@@ -594,7 +594,7 @@ extra-disable-hibernation = Frees disk space, but Hibernate and Fast Startup bec
 extra-disable-power-saving = Your PC may use more power, run hotter and have shorter battery life.
 extra-disable-core-isolation = Reduces protection, and games using anti-cheats such as Riot Vanguard or FACEIT may not start until you turn memory integrity back on.
 extra-uninstall-edge = Your Edge bookmarks, history and saved passwords on this PC are deleted, except what's synced to your Microsoft account.
-extra-install-synergy = Downloads the latest Synergy Optimizer from optimizer.arnislive.com and installs it with a desktop shortcut.
+extra-install-synergy = Adds the Synergy Optimizer shortcut to the public desktop with the Synergy icon.
 # Short names for each decision (summary rows) and the question each screen asks.
 screen-defender-title = Microsoft Defender
 screen-defender-question = Keep Microsoft Defender?
@@ -718,7 +718,7 @@ package-option-disable-core-isolation = Turn off virtualisation-based security (
 package-option-remove-snipping-tool = Remove Snipping Tool
 package-option-uninstall-edge = Remove Microsoft Edge
 package-option-install-another-browser = Install a browser
-package-option-install-synergy = Install Synergy Optimizer
+package-option-install-synergy = Add Synergy Optimizer shortcut
 package-option-browser-brave = Brave
 package-option-browser-librewolf = LibreWolf
 package-option-browser-firefox = Firefox
@@ -727,7 +727,7 @@ package-choice-defender-description = Microsoft Defender is the antivirus built 
 package-choice-mitigations-description = These protections, also called security mitigations, help defend against processor flaws, such as Spectre and Meltdown, and against attacks that exploit bugs in apps. Keeping the Windows defaults is recommended.
 package-choice-auto-updates-description = Windows updates include security fixes. You can have Windows install them automatically or install them yourself. Either way, SynergyOS keeps Windows on its current version, which gets security fixes only until Microsoft ends support for it. SynergyOS also turns off automatic updates for Microsoft Store apps, so update them in Microsoft Store.
 package-choice-browser-description = Choose a browser to install. SynergyOS won't change your browser settings.
-package-choice-extras-description = Downloads and installs the latest Synergy Optimizer from optimizer.arnislive.com, with a desktop shortcut.
+package-choice-extras-description = Adds the Synergy Optimizer shortcut to the public desktop with the Synergy icon.
 
 ## Step 3: Windows Security
 
@@ -1094,7 +1094,7 @@ consequence-uninstall-edge = Removes the Microsoft Edge browser. Make sure you h
 # Under Remove Microsoft Edge in the Install step's summary, with a caution glyph.
 caution-uninstall-edge = Deletes your Edge bookmarks, history and saved passwords on this PC.
 consequence-install-another-browser = Choose a browser below and SynergyOS will install it for you.
-consequence-install-synergy = Downloads the latest Synergy Optimizer from optimizer.arnislive.com and installs it with a desktop shortcut.
+consequence-install-synergy = Adds the Synergy Optimizer shortcut to the public desktop with the Synergy icon.
 
 ## ISO creation
 iso-open = Create a SynergyOS ISO
