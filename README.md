@@ -49,7 +49,7 @@ SynergyOS is open source under GPL-3.0. The complete source for Synergy Manager 
 | [`services/`](SynergyManager-Src/services/) | The report-intake service and MCP server. |
 | [`CREDITS.txt`](SynergyManager-Src/CREDITS.txt) | Full AtlasOS and upstream attribution under GPL-3.0. |
 
-Build and test instructions are in [`SynergyManager-Src/README.md`](SynergyManager-Src/README.md), [`building.md`](SynergyManager-Src/docs/building.md) and [`testing.md`](SynergyManager-Src/docs/testing.md).
+Build and test instructions are in [`SynergyManager-Src/README.md`](SynergyManager-Src/README.md), [`building.md`](SynergyManager-Src/docs/building.md) and [`testing.md`](SynergyManager-Src/docs/testing.md). See [`CONTRIBUTING.md`](CONTRIBUTING.md) to get involved.
 
 The website and its source are maintained privately and are not part of this repository.
 
