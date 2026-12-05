@@ -32,7 +32,7 @@
 </p>
 
 <p align="center">
-  <img src="https://synergyos.arnislive.com/assets/synergy-dark.jpg" alt="SynergyOS wallpaper" width="100%">
+  <img src="https://synergyos.arnislive.com/assets/synergy-dark.jpg?v=1.0.1" alt="SynergyOS wallpaper" width="100%">
 </p>
 
 ## Source code
