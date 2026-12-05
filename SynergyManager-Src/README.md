@@ -31,8 +31,8 @@
 3. Back up your files and reinstall Windows using the media you created. After sign-in, Synergy Manager updates Windows, asks a few questions and installs SynergyOS.
 
 SynergyOS needs a supported edition and release of Windows 11.
-Check the [requirements](https://synergyos.arnislive.com/docs/install/requirements/) and the [supported Windows releases](docs/windows-release-policy.md#supported-releases) before you start.
-Follow the [ISO and USB guide](https://synergyos.arnislive.com/docs/install/iso/) for each step. If you already have fresh Windows, follow [Install with Synergy Manager](https://synergyos.arnislive.com/docs/install/manager/).
+Check the [requirements](https://synergyos.arnislive.com/docs#requirements) and the [supported Windows releases](docs/windows-release-policy.md#supported-releases) before you start.
+Follow the [ISO and USB guide](https://synergyos.arnislive.com/docs#install) for each step. If you already have fresh Windows, follow [Install with Synergy Manager](https://synergyos.arnislive.com/docs#install).
 
 ## What SynergyOS changes
 
@@ -42,8 +42,8 @@ SynergyOS changes Windows settings in four areas.
 | --- | --- | --- |
 | Privacy | Turns off selected Windows telemetry and sets policies that reduce data collection. | [Privacy tweaks](docs/catalog/tweaks.md#privacy) |
 | Performance | Reduces background activity and adjusts services and power settings. | [Power-saving policy](docs/power-saving-policy.md), [service startup policy](docs/services-startup-policy.md) |
-| Security | Lets you choose how Microsoft Defender and SmartScreen, Windows Update, CPU mitigations and core isolation are set. | [Security choices and their consequences](https://synergyos.arnislive.com/docs/synergy-configuration/security/) |
-| Usability | Changes interface defaults, and removes Windows ads and selected apps. | [Synergy settings](https://synergyos.arnislive.com/docs/synergy-configuration/settings/), [what was removed from Windows](https://synergyos.arnislive.com/docs/faq/installation/#what-was-removed-from-windows) |
+| Security | Lets you choose how Microsoft Defender and SmartScreen, Windows Update, CPU mitigations and core isolation are set. | [Security choices and their consequences](https://synergyos.arnislive.com/docs#choices) |
+| Usability | Changes interface defaults, and removes Windows ads and selected apps. | [Synergy settings](https://synergyos.arnislive.com/docs#choices), [what was removed from Windows](https://synergyos.arnislive.com/docs#choices) |
 
 Privacy settings in your browser and other apps stay as you set them.
 Performance results depend on your hardware and workload.
@@ -66,7 +66,7 @@ You can inspect Synergy before you install it and check its changes afterwards.
 
 ## Get help
 
-- Read the [Synergy documentation](https://synergyos.arnislive.com/docs/) and the [FAQ](https://synergyos.arnislive.com/docs/faq/).
+- Read the [Synergy documentation](https://synergyos.arnislive.com/docs/) and the [FAQ](https://synergyos.arnislive.com/docs#faq).
 - Ask questions on [Discord](https://synergyos.arnislive.com/community) or in [GitHub Discussions](https://github.com/arnislive/SynergyOS/discussions).
 - Report a bug or request a feature with the [issue forms](https://github.com/arnislive/SynergyOS/issues/new/choose).
 - To send a report privately from Synergy Manager, open **Settings** and choose **Send a report**.
@@ -89,7 +89,7 @@ You need your own copy of Windows and a Windows licence.
 
 ## Brand kit
 
-Use the [Synergy brand kit](https://synergyos.arnislive.com/docs/branding/) to create your own wallpapers and artwork.
+Use the [Synergy brand kit](https://synergyos.arnislive.com/docs#wallpaper) to create your own wallpapers and artwork.
 Share what you make in [Community Artwork](https://github.com/arnislive/SynergyOS/discussions/categories/community-artwork) on GitHub Discussions.
 
 ## Contributors

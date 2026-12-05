@@ -23,4 +23,4 @@
 - [ ] Scripts under `package/` use Windows PowerShell 5.1 syntax
 - [ ] My changes follow the [writing style guide](https://github.com/arnislive/SynergyOS/blob/main/docs/style.md)
 
-See [Contributing](https://synergyos.arnislive.com/docs/contributing/) in the Synergy documentation and the [contributing guide](https://github.com/arnislive/SynergyOS/blob/main/SynergyManager-Src/.github/CONTRIBUTING.md) for details.
+See [Contributing](https://github.com/arnislive/SynergyOS/blob/main/CONTRIBUTING.md) in the Synergy documentation and the [contributing guide](https://github.com/arnislive/SynergyOS/blob/main/SynergyManager-Src/.github/CONTRIBUTING.md) for details.

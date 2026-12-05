@@ -16,7 +16,7 @@ body:
       required: true
     - label: "I have searched the [Synergy documentation](https://synergyos.arnislive.com/docs/) for a solution"
       required: true
-    - label: "I'm on the latest Synergy release, installed or updated on a [supported Windows release](https://synergyos.arnislive.com/docs/install/requirements/)"
+    - label: "I'm on the latest Synergy release, installed or updated on a [supported Windows release](https://synergyos.arnislive.com/docs#requirements)"
       required: true
 
 - type: textarea

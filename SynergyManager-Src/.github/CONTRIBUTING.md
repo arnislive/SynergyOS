@@ -2,7 +2,7 @@
 
 This guide is for anyone who wants to improve Synergy.
 It covers the ways to help, the tools you need, where things live and what a pull request needs.
-For an overview of taking part, see [Contributing](https://synergyos.arnislive.com/docs/contributing/) in the Synergy documentation.
+For an overview of taking part, see [Contributing](https://github.com/arnislive/SynergyOS/blob/main/CONTRIBUTING.md) in the Synergy documentation.
 
 ## Ways to contribute
 
