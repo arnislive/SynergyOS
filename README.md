@@ -14,6 +14,7 @@
 <p align="center">
   <a href="https://github.com/arnislive/SynergyOS/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/arnislive/SynergyOS?style=for-the-badge&color=7c5cff&label=release"></a>
   <a href="LICENSE"><img alt="GPL-3.0" src="https://img.shields.io/badge/licence-GPL--3.0-7c5cff?style=for-the-badge"></a>
+  <a href="SynergyManager-Src"><img alt="Source code" src="https://img.shields.io/badge/source-open%20source-57e3a4?style=for-the-badge"></a>
   <img alt="Windows 11 Pro x64" src="https://img.shields.io/badge/Windows-11%20Pro%20x64-5ee7ff?style=for-the-badge">
   <a href="https://synergyos.arnislive.com"><img alt="Website" src="https://img.shields.io/badge/website-synergyos.arnislive.com-ff6bd6?style=for-the-badge"></a>
 </p>
@@ -34,6 +35,23 @@
   <img src="https://synergyos.arnislive.com/assets/synergy-dark.jpg" alt="SynergyOS dark wallpaper" width="48%">
   <img src="https://synergyos.arnislive.com/assets/synergy-light.jpg" alt="SynergyOS light wallpaper" width="48%">
 </p>
+
+## Source code
+
+SynergyOS is open source under GPL-3.0. The complete source for Synergy Manager and the SynergyOS playbook is in [`SynergyManager-Src/`](SynergyManager-Src/):
+
+| Path | What it contains |
+| --- | --- |
+| [`app/`](SynergyManager-Src/app/) | Synergy Manager's Rust source, UI, Windows integration and tests. |
+| [`package/`](SynergyManager-Src/package/) | The PowerShell playbook, modules, scripts, catalog, wallpapers and packaged assets. |
+| [`tests/`](SynergyManager-Src/tests/) | Pester tests for the playbook scripts and package contract. |
+| [`tools/`](SynergyManager-Src/tools/) | Build, package, release and validation tooling. |
+| [`services/`](SynergyManager-Src/services/) | The report-intake service and MCP server. |
+| [`CREDITS.txt`](SynergyManager-Src/CREDITS.txt) | Full AtlasOS and upstream attribution under GPL-3.0. |
+
+Build and test instructions are in [`SynergyManager-Src/README.md`](SynergyManager-Src/README.md), [`building.md`](SynergyManager-Src/docs/building.md) and [`testing.md`](SynergyManager-Src/docs/testing.md).
+
+The website and its source are maintained privately and are not part of this repository.
 
 ## What it is
 

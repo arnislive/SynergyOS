@@ -1,0 +1,75 @@
+readme:
+- changed-files:
+  - any-glob-to-any-file: '**/README.md'
+
+docs:
+- changed-files:
+  - any-glob-to-any-file:
+    - docs/**/*
+    - app/docs/**/*
+    - .markdownlint-cli2.jsonc
+    - lychee.toml
+    - .vale.ini
+    - .github/vale/**/*
+
+actions:
+- changed-files:
+  - any-glob-to-any-file:
+    - .github/workflows/**/*
+    - .github/requirements-ci.txt
+    - .github/labeler.yml
+
+# Synergy package
+
+package:
+- changed-files:
+  - any-glob-to-any-file: package/**/*
+
+appx:
+- changed-files:
+  - any-glob-to-any-file:
+    - package/Executables/SynergyModules/Scripts/Install/Phases/Invoke-AppxSupportPhase.ps1
+    - package/Executables/SynergyModules/Scripts/Modules/Synergy.Appx/**/*
+
+components:
+- changed-files:
+  - any-glob-to-any-file: package/Executables/SynergyModules/Scripts/Install/Phases/Invoke-ComponentsPhase.ps1
+
+services:
+- changed-files:
+  - any-glob-to-any-file:
+    - package/Executables/SynergyModules/Scripts/Install/Phases/Invoke-ServicesPhase.ps1
+    - package/Executables/SynergyModules/Scripts/Modules/Synergy.Services/**/*
+
+tweaks:
+- changed-files:
+  - any-glob-to-any-file:
+    - package/Executables/SynergyModules/Scripts/Install/Phases/Invoke-TweaksPhase.ps1
+    - package/Executables/SynergyModules/Scripts/Modules/Synergy.Tweaks/**/*
+    - package/Executables/SynergyModules/Scripts/Tweaks/**/*
+
+desktop folder:
+- changed-files:
+  - any-glob-to-any-file: package/Executables/SynergyDesktop/**/*
+
+build tooling:
+- changed-files:
+  - any-glob-to-any-file:
+    - tools/**/*
+    - app/tools/**/*
+    - build.cmd
+    - build.sh
+
+tests:
+- changed-files:
+  - any-glob-to-any-file: tests/**/*
+
+# Synergy Manager and the report service
+
+app:
+- changed-files:
+  - any-glob-to-any-file: app/**/*
+
+reports service:
+- changed-files:
+  - any-glob-to-any-file: services/**/*

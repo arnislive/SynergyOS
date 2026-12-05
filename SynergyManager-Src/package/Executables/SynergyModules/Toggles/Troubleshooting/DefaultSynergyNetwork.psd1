@@ -1,0 +1,26 @@
+@{
+    Name        = 'DefaultSynergyNetwork'
+    # Both states use Set-SynergyNetworkDefaults in Synergy.Network.
+    Description = 'Resets the network adapter settings: Enable applies the Synergy defaults and Disable restores the Windows defaults.'
+    Elevation   = 'Admin'
+    NoStateRecord = $true
+    Script      = 'DefaultSynergyNetwork.ps1'
+    States      = @(
+        @{
+            Name            = 'Enable'
+            StateValue      = 1
+            Launcher        = '9. Troubleshooting\Network\Reset Network to Synergy Default.cmd'
+            ToolboxLauncher = 'Scripts\Troubleshooting\TroubleshootingNetwork\SynergyDefault.cmd'
+            Reboot          = 'Recommend'
+            MachineAction   = 'Set-SynergyNetworkDefaultState'
+        }
+        @{
+            Name            = 'Disable'
+            StateValue      = 0
+            Launcher        = '9. Troubleshooting\Network\Reset Network to Windows Default.cmd'
+            ToolboxLauncher = 'Scripts\Troubleshooting\TroubleshootingNetwork\WindowsDefault.cmd'
+            Reboot          = 'Recommend'
+            MachineAction   = 'Set-SynergyNetworkDefaultState'
+        }
+    )
+}

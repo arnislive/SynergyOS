@@ -1,0 +1,34 @@
+[
+  {
+    "label": "Build Synergy package (Test)",
+    "command": "pwsh -NoProfile -ExecutionPolicy Bypass -File \"${ZED_WORKTREE_ROOT}/tools/build/Build-Package.ps1\" -LocalTest",
+    "cwd": "${ZED_WORKTREE_ROOT}/package",
+    "reveal": "always",
+    "hide": "on_success",
+    "shell": "system"
+  },
+  {
+    "label": "Build Synergy package (Test w/o requirement gates)",
+    "command": "pwsh -NoProfile -ExecutionPolicy Bypass -File \"${ZED_WORKTREE_ROOT}/tools/build/Build-Package.ps1\" -LocalTest -Removals Requirements",
+    "cwd": "${ZED_WORKTREE_ROOT}/package",
+    "reveal": "always",
+    "hide": "on_success",
+    "shell": "system"
+  },
+  {
+    "label": "Build Synergy package (Release)",
+    "command": "pwsh -NoProfile -ExecutionPolicy Bypass -File \"${ZED_WORKTREE_ROOT}/tools/build/Build-Package.ps1\" -FileName \"Synergy Release\"",
+    "cwd": "${ZED_WORKTREE_ROOT}/package",
+    "reveal": "always",
+    "hide": "on_success",
+    "shell": "system"
+  },
+  {
+    "label": "Build Synergy package (Release Candidate)",
+    "command": "pwsh -NoProfile -ExecutionPolicy Bypass -File \"${ZED_WORKTREE_ROOT}/tools/build/Build-Package.ps1\" -FileName \"Synergy RC\" -ReplaceExisting",
+    "cwd": "${ZED_WORKTREE_ROOT}/package",
+    "reveal": "always",
+    "hide": "on_success",
+    "shell": "system"
+  }
+]

@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability
+    url: https://github.com/arnislive/SynergyOS/security/advisories/new
+    about: Report vulnerabilities privately, as the security policy describes, instead of in a public issue.
+  - name: Report a documentation issue
+    url: https://github.com/arnislive/SynergyOS/issues
+    about: Report documentation problems through the SynergyOS support page.
+  - name: Get help or report something other than Synergy
+    url: https://github.com/arnislive/SynergyOS/discussions/categories/help-support
+    about: For questions, and for problems with the Discord server or anything else that isn't Synergy or Synergy Manager, post in Help & Support on GitHub Discussions.
