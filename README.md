@@ -1,0 +1,119 @@
+<p align="center">
+  <a href="https://synergyos.arnislive.com">
+    <img src="https://synergyos.arnislive.com/assets/synergy-app.png" alt="SynergyOS" width="104" height="104">
+  </a>
+</p>
+
+<h1 align="center">SynergyOS</h1>
+
+<p align="center">
+  <strong>A cleaner Windows 11 Pro, in one click.</strong><br>
+  A free Windows 11 Pro playbook for privacy, performance and a quieter desktop.
+</p>
+
+<p align="center">
+  <a href="https://github.com/arnislive/SynergyOS/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/arnislive/SynergyOS?style=for-the-badge&color=7c5cff&label=release"></a>
+  <a href="LICENSE"><img alt="GPL-3.0" src="https://img.shields.io/badge/licence-GPL--3.0-7c5cff?style=for-the-badge"></a>
+  <img alt="Windows 11 Pro x64" src="https://img.shields.io/badge/Windows-11%20Pro%20x64-5ee7ff?style=for-the-badge">
+  <a href="https://synergyos.arnislive.com"><img alt="Website" src="https://img.shields.io/badge/website-synergyos.arnislive.com-ff6bd6?style=for-the-badge"></a>
+</p>
+
+<p align="center">
+  <a href="https://synergyos.arnislive.com/download">Download</a>
+  &nbsp;•&nbsp;
+  <a href="https://synergyos.arnislive.com/docs">Documentation</a>
+  &nbsp;•&nbsp;
+  <a href="https://synergyos.arnislive.com/releases">Releases</a>
+  &nbsp;•&nbsp;
+  <a href="https://synergyos.arnislive.com/support">Support</a>
+  &nbsp;•&nbsp;
+  <a href="https://t.me/synergy_optimizer">Telegram</a>
+</p>
+
+<p align="center">
+  <img src="https://synergyos.arnislive.com/assets/synergy-dark.jpg" alt="SynergyOS dark wallpaper" width="48%">
+  <img src="https://synergyos.arnislive.com/assets/synergy-light.jpg" alt="SynergyOS light wallpaper" width="48%">
+</p>
+
+## What it is
+
+SynergyOS is a playbook, not a Windows distribution. After Windows 11 Pro is installed, it removes the noise, turns off unnecessary background work and applies a considered set of privacy and performance changes. Your apps, games, updates and recovery keep working.
+
+**Synergy Manager** is the native front door. It builds a Windows 11 ISO or USB with your choices saved, or applies the playbook to the PC you are using. On every launch it checks GitHub for a newer `SynergyManager.exe`, downloads it, replaces the running app and reopens the new build automatically. It also downloads the latest package, checks your PC, watches Windows Security live and handles the final restart.
+
+## Download
+
+| File | What it is |
+| --- | --- |
+| [**SynergyManager.exe**](https://github.com/arnislive/SynergyOS/releases/latest) | Portable Windows x64 manager. No installer, no drivers, no background service. |
+| [**SynergyOS-1.0.0.synergypkg**](https://github.com/arnislive/SynergyOS/releases/latest) | The encrypted playbook package used by Synergy Manager. |
+
+The manager downloads the latest package from this repository. You can still use **Open package file** to import a saved `.synergypkg` offline. If GitHub is unavailable, it falls back to the SynergyOS website's release proxy and the published `release.json`.
+
+## Supported Windows
+
+**Windows 11 Pro (including Pro N), x64**, on the builds listed in Synergy Manager.
+
+Windows 10, Home, Pro Education, Education, Enterprise, Pro for Workstations, LTSC, Server, ARM64 and preview builds are **not supported**. The app, the ISO builder and the package front door refuse them with a clear explanation.
+
+## What SynergyOS changes
+
+| Area | What it does |
+| --- | --- |
+| **Privacy** | Turns off selected telemetry, advertising ID, activity history, suggestions and cloud content through supported policies. |
+| **Performance** | Reduces background services and startup entries, and tunes power behaviour for responsiveness. |
+| **Debloat** | Removes optional consumer apps, OneDrive, Teams and selected inbox apps. Protected components stay. |
+| **Security** | Makes Defender, processor mitigations, VBS and Windows Update explicit choices. The safe answer is the default. |
+| **Usability** | Cleans shell defaults, keeps Explorer and Settings working, and offers a dark or light SynergyOS wallpaper. |
+| **Synergy Optimizer** | Optional separate paid app. Setup can download the official `SynergySetup.exe` from optimizer.arnislive.com, install the latest version and create a desktop shortcut, or skip it. |
+
+Every choice is explained before it is applied. Every change is logged, and restore controls live in the SynergyOS folder on the installed PC.
+
+## Install
+
+1. Download **SynergyManager.exe** from the [latest release](https://github.com/arnislive/SynergyOS/releases/latest).
+2. Choose **Create an ISO or USB** for a clean install, or **Install on this PC** to apply the playbook to the current Windows.
+3. Review the PC checks and your choices. The recommended answers are preselected.
+4. Turn off the four Windows Security protection switches when asked. Synergy Manager watches them live and moves on only when they are off.
+5. Restart when the install finishes. The completion screen appears after the restart.
+
+An internet connection is required for Windows and Microsoft Store updates. Keep a backup of important files.
+
+## Verify a download
+
+```powershell
+Get-FileHash .\SynergyOS-1.0.0.synergypkg -Algorithm SHA256
+```
+
+SHA-256: `2A5D678D9722D231B8FECD8164C15AFBCEB8E474D972D1D620C341AE8F4EDD46`
+
+Release assets are attached to the GitHub release and nothing is downloaded silently.
+
+## Website
+
+The public site lives at **https://synergyos.arnislive.com**. The website source is maintained privately and is not part of this repository.
+
+- [Download](https://synergyos.arnislive.com/download)
+- [Documentation](https://synergyos.arnislive.com/docs)
+- [Releases](https://synergyos.arnislive.com/releases)
+- [Support](https://synergyos.arnislive.com/support)
+- [Terms](https://synergyos.arnislive.com/legal/terms)
+- [Privacy](https://synergyos.arnislive.com/legal/privacy)
+- [How your data is handled](https://synergyos.arnislive.com/legal/data)
+- [Cookies](https://synergyos.arnislive.com/legal/cookies)
+- [Copyright and DMCA](https://synergyos.arnislive.com/legal/dmca)
+- [Refunds](https://synergyos.arnislive.com/legal/refunds)
+
+## Support
+
+Support is handled by the SynergyOS team through the [support page](https://synergyos.arnislive.com/support), [support@synergy.arnislive.com](mailto:support@synergy.arnislive.com) and [Telegram @synergy_optimizer](https://t.me/synergy_optimizer). Do not post passwords, licence keys, personal files or unredacted logs.
+
+Synergy Manager can prepare diagnostics locally and send a report only after you review it. The export removes your user name, PC name, email addresses and known passwords or keys. A report asks for your email address so support can reply. Reports are deleted after 90 days.
+
+## Licence
+
+SynergyOS and Synergy Manager are free software under the [GNU General Public License v3.0](LICENSE). Third-party notices are included in the package and in the application. The app's licence screen starts with the SynergyOS licence and terms and ends with the AtlasOS GPL-3.0 attribution. The repository keeps the full upstream credit in [CREDITS.txt](CREDITS.txt).
+
+SynergyOS does not include Windows and does not change Windows activation. You need your own Windows licence. Synergy Optimizer is a separate paid product with its own terms, privacy policy and refund policy.
+
+Windows is a trademark of Microsoft Corporation. SynergyOS is an independent project and is not affiliated with or endorsed by Microsoft or the AtlasOS project.
