@@ -126,6 +126,13 @@ Use **Install on this PC** only when Windows 11 is already fresh and working. Yo
 
 After the restart, sign in and let Synergy Manager finish. The completion screen appears after the restart. If Synergy Manager does not reopen, run **SynergyManager.exe** again and choose **Continue setup** on Home. Do not start a new install.
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="SynergyManager-Src/docs/images/synergy-manager-get-ready-dark.png?v=1.0.1">
+    <img src="SynergyManager-Src/docs/images/synergy-manager-get-ready-light.png?v=1.0.1" alt="Synergy Manager's Get ready screen with the PC checks passed, the playbook ready and Windows updates complete" width="720">
+  </picture>
+</p>
+
 ### If something goes wrong
 
 - **A check fails:** the check says what to change and often opens the right Windows Settings page. Fix it and choose **Check again**.

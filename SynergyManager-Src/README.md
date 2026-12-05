@@ -19,8 +19,8 @@
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/images/synergy-manager-get-ready-dark.png">
-    <img src="docs/images/synergy-manager-get-ready-light.png" alt="Synergy Manager's Get ready step, with the PC checks passed, the Synergy package ready and Windows up to date" width="720">
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/synergy-manager-get-ready-dark.png?v=1.0.1">
+    <img src="docs/images/synergy-manager-get-ready-light.png?v=1.0.1" alt="Synergy Manager's Get ready step, with the PC checks passed, the Synergy package ready and Windows up to date" width="720">
   </picture>
 </p>
 
