@@ -1,0 +1,17 @@
+@{
+    RootModule        = 'Synergy.Themes.psm1'
+    ModuleVersion     = '1.0.0'
+    GUID              = 'c4e18b7a-2f96-4d31-8b5c-1e7a9d0f3c62'
+    Author            = 'SynergyOS'
+    Description       = 'Theme and lock-screen application (COM IThemeManager with an explorer fallback).'
+    PowerShellVersion = '5.1'
+    FunctionsToExport = @(
+        'Set-SynergyTheme'
+        'Set-SynergyThemeMru'
+        'Set-SynergyPersonalization'
+        'Set-SynergyLockscreenImage'
+    )
+    CmdletsToExport   = @()
+    VariablesToExport = @()
+    AliasesToExport   = @()
+}

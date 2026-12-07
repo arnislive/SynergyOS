@@ -1,0 +1,111 @@
+name: Test
+
+# Actions are pinned by SHA; Dependabot updates the SHA and its version comment together.
+
+on:
+  push:
+    paths:
+      - "app/resources/**"
+      - "app/tools/**"
+      - "app/Cargo.toml"
+      - "build.cmd"
+      - "LICENSE"
+      - "package/**"
+      - "tools/**"
+      - "tests/**"
+      - "docs/catalog/**"
+      - ".github/workflows/**"
+      - ".github/ISSUE_TEMPLATE/bug_report.yml"
+      - ".github/linters/**"
+      - ".gitattributes"
+  pull_request:
+    paths:
+      - "app/resources/**"
+      - "app/tools/**"
+      - "app/Cargo.toml"
+      - "build.cmd"
+      - "LICENSE"
+      - "package/**"
+      - "tools/**"
+      - "tests/**"
+      - "docs/catalog/**"
+      - ".github/workflows/**"
+      - ".github/ISSUE_TEMPLATE/bug_report.yml"
+      - ".github/linters/**"
+      - ".gitattributes"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Parse checks and Pester tests (Windows)
+    runs-on: windows-latest
+    timeout-minutes: 60
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Windows PowerShell 5.1 parse gate
+        # The scripts that run on users' PCs use Windows PowerShell 5.1; this catches
+        # PowerShell-7-only syntax before release. Includes .psd1 so a broken tweak
+        # definition or module manifest cannot be released and fail (or get skipped) at runtime.
+        shell: powershell
+        run: |
+          $failed = $false
+          Get-ChildItem -Path 'package','app/resources' -Recurse -Include '*.ps1','*.psm1','*.psd1' | ForEach-Object {
+              $tokens = $null
+              $errors = $null
+              [System.Management.Automation.Language.Parser]::ParseFile($_.FullName, [ref]$tokens, [ref]$errors) | Out-Null
+              if ($errors) {
+                  $failed = $true
+                  foreach ($parseError in $errors) {
+                      Write-Host "::error file=$($_.FullName),line=$($parseError.Extent.StartLineNumber)::$($parseError.Message)"
+                  }
+              }
+          }
+
+          if ($failed) { exit 1 }
+          Write-Host "All Synergy and app resource scripts parse under Windows PowerShell 5.1."
+
+      - name: Install Pester
+        shell: pwsh
+        run: |
+          # Pinned for reproducible results
+          if (-not (Get-Module -ListAvailable Pester | Where-Object Version -eq '5.7.1')) {
+              Install-Module -Name Pester -RequiredVersion 5.7.1 -Force -Scope CurrentUser
+          }
+
+      - name: Test PowerShell 7 build tooling
+        shell: pwsh
+        run: |
+          Import-Module Pester -RequiredVersion 5.7.1
+          $config = New-PesterConfiguration
+          $config.Run.Path = @('tests\SynergyBuild.Tests.ps1', 'app\tools\tests')
+          $config.Run.Exit = $true
+          $config.Output.Verbosity = 'Normal'
+          Invoke-Pester -Configuration $config
+
+      - name: Install Pester (Windows PowerShell 5.1)
+        shell: powershell
+        run: |
+          # Pinned for reproducible results; -SkipPublisherCheck because the inbox
+          # Pester 3.4 signature differs from the gallery module's.
+          if (-not (Get-Module -ListAvailable Pester | Where-Object Version -eq '5.7.1')) {
+              Install-Module -Name Pester -RequiredVersion 5.7.1 -Force -Scope CurrentUser -SkipPublisherCheck
+          }
+
+      - name: Test the Windows PowerShell 5.1 scripts
+        shell: powershell
+        run: |
+          Import-Module Pester -RequiredVersion 5.7.1
+          $config = New-PesterConfiguration
+          $config.Run.Path = 'tests'
+          $config.Run.ExcludePath = (Resolve-Path 'tests\SynergyBuild.Tests.ps1').Path
+          $config.Run.Exit = $true
+          $config.Output.Verbosity = 'Normal'
+          Invoke-Pester -Configuration $config

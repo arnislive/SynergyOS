@@ -1,0 +1,43 @@
+SynergyOS 1.0.0 - Credits and upstream attribution
+
+SynergyOS is an independent project developed by Aryan Chaudhary (ARN IS LIVE).
+Website: https://synergyos.arnislive.com
+Support: support@synergy.arnislive.com
+
+ATLASOS
+=======
+
+SynergyOS is a clean-slate rebrand and continuation of the AtlasOS playbook.
+The upstream project is AtlasOS:
+
+    https://github.com/Atlas-OS/Atlas
+
+Copyright (C) the AtlasOS contributors.
+Licensed under the GNU General Public License, version 3 (GPL-3.0).
+
+The AtlasOS playbook, scripts, module design and documentation are the work of
+the AtlasOS contributors. SynergyOS preserves the upstream functional design
+under GPL-3.0 and keeps the upstream copyright and licence notices. No
+ownership of AtlasOS is claimed, and nothing in the SynergyOS licence adds a
+restriction to the rights GPL-3.0 grants in AtlasOS.
+
+The complete GPL-3.0 licence text is in LICENSE. AtlasOS source is available
+from the repository above. If you redistribute a modified AtlasOS-derived
+work, you must comply with GPL-3.0, including providing the corresponding
+source and keeping the copyright and licence notices.
+
+THIRD-PARTY COMPONENTS
+======================
+
+SynergyOS also includes or uses third-party components, including Rust crates,
+TrustedUninstaller, 7-Zip, browser artwork and community utilities. Their
+licences and notices are preserved in the package and in Synergy Manager's
+third-party notices. The acknowledgements folder records upstream community
+contributions.
+
+WINDOWS
+=======
+
+Windows is a trademark of Microsoft Corporation. SynergyOS does not include
+Windows, does not change Windows activation and is not affiliated with,
+endorsed by or sponsored by Microsoft Corporation.

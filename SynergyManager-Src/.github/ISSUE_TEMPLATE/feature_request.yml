@@ -1,0 +1,52 @@
+name: Feature request
+description: Suggest a feature or change for Synergy or Synergy Manager.
+
+labels:
+- enhancement
+
+body:
+- type: checkboxes
+  attributes:
+    label: Before you continue
+    description: Make sure you meet these criteria. If you don't, the maintainers may close and lock your issue.
+    options:
+    - label: "I agree to follow Synergy's [Code of Conduct](https://synergyos.arnislive.com/support)"
+      required: true
+    - label: "I have searched the [issue tracker](https://github.com/arnislive/SynergyOS/issues?q=is%3Aissue) and this request hasn't been made already"
+      required: true
+    - label: "I have searched the [Synergy documentation](https://synergyos.arnislive.com/docs/) for a solution"
+      required: true
+
+- type: dropdown
+  attributes:
+    label: What is the request about?
+    options:
+    - Synergy
+    - Synergy Manager
+    - Something else (post it in https://github.com/arnislive/SynergyOS/discussions/categories/suggestions instead)
+  validations:
+    required: true
+
+- type: textarea
+  attributes:
+    label: What problem would it solve?
+    placeholder: For example, I always wanted Synergy to…
+  validations:
+    required: true
+
+- type: textarea
+  attributes:
+    label: Describe the solution you'd like
+    placeholder: For example, I'd like Synergy to add…
+  validations:
+    required: true
+
+- type: textarea
+  attributes:
+    label: Alternatives you've considered
+    description: Other solutions you've thought of, or a workaround you use for now.
+
+- type: textarea
+  attributes:
+    label: Additional context
+    description: Add any other context or screenshots about the request.

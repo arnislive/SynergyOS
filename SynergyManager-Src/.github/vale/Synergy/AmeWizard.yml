@@ -1,0 +1,9 @@
+# docs/style.md: Synergy Manager is the only way to install Synergy. AME Wizard is named only
+# where older releases, which it installed, left records that Synergy still reads.
+extends: existence
+message: "Mention AME Wizard only for records that older releases left."
+link: https://github.com/arnislive/SynergyOS/blob/main/docs/style.md#how-synergy-is-installed
+level: warning
+ignorecase: false
+tokens:
+  - AME Wizard
